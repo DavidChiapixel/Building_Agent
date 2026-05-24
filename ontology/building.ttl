@@ -1,0 +1,1016 @@
+@prefix bldg: <urn:kth:a0043032#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix mvp: <urn:kth:a0043032:mvp#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+bldg:AHU_Electricity_Analysis a mvp:Analysis_Context ;
+    rdfs:label "AHU electricity analysis" ;
+    mvp:usesPoint bldg:AS101_120_MX41_EM,
+        bldg:LB101_130_SFP_MV,
+        bldg:LB101_130_U201_P,
+        bldg:LB101_130_U202_P .
+
+bldg:Causal_Note_AHU_Supply_Airflow_Fan_Power a mvp:Causal_Assumption ;
+    mvp:reason "Higher airflow generally requires higher fan power." ;
+    mvp:sourceVariable bldg:Variable_AHU_Supply_Airflow ;
+    mvp:targetVariable bldg:Variable_Fan_Power .
+
+bldg:Causal_Note_Airflow_Demand_Zone_Supply_Airflow a mvp:Causal_Assumption ;
+    mvp:reason "Demand-controlled ventilation should increase zone airflow." ;
+    mvp:sourceVariable bldg:Variable_Airflow_Demand ;
+    mvp:targetVariable bldg:Variable_Zone_Supply_Airflow .
+
+bldg:Causal_Note_Cooling_Valve_Command_Cooling_Energy a mvp:Causal_Assumption ;
+    mvp:reason "Open cooling valves indicate cooling demand." ;
+    mvp:sourceVariable bldg:Variable_Cooling_Valve_Command ;
+    mvp:targetVariable bldg:Variable_Cooling_Energy .
+
+bldg:Causal_Note_Fan_Power_Total_AHU_Electricity a mvp:Causal_Assumption ;
+    mvp:reason "Fan power contributes to AHU electricity use." ;
+    mvp:sourceVariable bldg:Variable_Fan_Power ;
+    mvp:targetVariable bldg:Variable_Total_AHU_Electricity .
+
+bldg:Causal_Note_Heating_Valve_Command_Heating_Energy a mvp:Causal_Assumption ;
+    mvp:reason "Open heating valves indicate heating demand." ;
+    mvp:sourceVariable bldg:Variable_Heating_Valve_Command ;
+    mvp:targetVariable bldg:Variable_Heating_Energy .
+
+bldg:Causal_Note_Zone_CO2_Airflow_Demand a mvp:Causal_Assumption ;
+    mvp:reason "High CO2 should increase ventilation demand." ;
+    mvp:sourceVariable bldg:Variable_Zone_CO2 ;
+    mvp:targetVariable bldg:Variable_Airflow_Demand .
+
+bldg:Causal_Note_Zone_Supply_Airflow_AHU_Supply_Airflow a mvp:Causal_Assumption ;
+    mvp:reason "Zone airflow contributes to total AHU airflow." ;
+    mvp:sourceVariable bldg:Variable_Zone_Supply_Airflow ;
+    mvp:targetVariable bldg:Variable_AHU_Supply_Airflow .
+
+bldg:Causal_Note_Zone_Temperature_Error_Airflow_Demand a mvp:Causal_Assumption ;
+    mvp:reason "Temperature deviation can increase ventilation or conditioning demand." ;
+    mvp:sourceVariable bldg:Variable_Zone_Temperature_Error ;
+    mvp:targetVariable bldg:Variable_Airflow_Demand .
+
+bldg:Ventilation_Comfort_Energy_Diagnosis a mvp:Analysis_Context ;
+    rdfs:label "Ventilation comfort to energy diagnosis" .
+
+bldg:AS101_120_GT301_MV a brick:Outside_Air_Temperature_Sensor,
+        brick:Point ;
+    rdfs:label "Outdoor Air Temperature" ;
+    brick:isPointOf bldg:KTH_A0043032 ;
+    mvp:category "outdoor" ;
+    mvp:rawTag "KTH_A0043032_AS101_120_GT301_MV" ;
+    mvp:role "Outdoor_Air_Temperature" ;
+    mvp:subsection "outdoor" ;
+    mvp:unit unit:DEG_C .
+
+bldg:KB101_120_GP101_MV a brick:Differential_Pressure_Sensor,
+        brick:Point ;
+    rdfs:label "Cooling Differential Pressure" ;
+    brick:isPointOf bldg:Cooling_Subcircuit_KB101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_KB101_120_GP101_MV" ;
+    mvp:role "Cooling_Differential_Pressure" ;
+    mvp:subsection "cooling_subcircuit" ;
+    mvp:unit unit:KiloPA .
+
+bldg:KB101_120_GT101_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Cooling Supply Temperature" ;
+    brick:isPointOf bldg:Cooling_Subcircuit_KB101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_KB101_120_GT101_MV" ;
+    mvp:role "Cooling_Supply_Temperature" ;
+    mvp:subsection "cooling_subcircuit" ;
+    mvp:unit unit:DEG_C .
+
+bldg:KB101_PK101_Motoreffekt a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Cooling Pump Power" ;
+    brick:isPointOf bldg:Cooling_Subcircuit_KB101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "43-32/KB101/PK101/Motoreffekt" ;
+    mvp:role "Cooling_Pump_Power" ;
+    mvp:subsection "cooling_subcircuit" ;
+    mvp:unit unit:KiloW .
+
+bldg:KP101_120_GT4A1_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Cooling Supply Temperature" ;
+    brick:isPointOf bldg:Cooling_Circuit_KP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_KP101_120_GT4A1_MV" ;
+    mvp:role "Cooling_Supply_Temperature" ;
+    mvp:subsection "cooling_circuit" ;
+    mvp:unit unit:DEG_C .
+
+bldg:KP101_120_GT4B1_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Cooling Return Temperature" ;
+    brick:isPointOf bldg:Cooling_Circuit_KP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_KP101_120_GT4B1_MV" ;
+    mvp:role "Cooling_Return_Temperature" ;
+    mvp:subsection "cooling_circuit" ;
+    mvp:unit unit:DEG_C .
+
+bldg:KP101_120_MO401_FM a brick:Point,
+        brick:Water_Flow_Sensor ;
+    rdfs:label "Cooling Water Flow" ;
+    brick:isPointOf bldg:Cooling_Circuit_KP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_KP101_120_MO401_FM" ;
+    mvp:role "Cooling_Water_Flow" ;
+    mvp:subsection "cooling_circuit" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:LB101_130_GF402_MV a brick:Exhaust_Air_Flow_Sensor,
+        brick:Point ;
+    rdfs:label "Exhaust Airflow" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GF402_MV" ;
+    mvp:role "Exhaust_Airflow" ;
+    mvp:subsection "airflows_and_pressure" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:LB101_130_GP101_MV a brick:Point,
+        brick:Static_Pressure_Sensor ;
+    rdfs:label "Supply Duct Static Pressure" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GP101_MV" ;
+    mvp:role "Supply_Duct_Static_Pressure" ;
+    mvp:subsection "airflows_and_pressure" ;
+    mvp:unit unit:PA .
+
+bldg:LB101_130_GP102_MV a brick:Point,
+        brick:Static_Pressure_Sensor ;
+    rdfs:label "Exhaust Duct Static Pressure" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GP102_MV" ;
+    mvp:role "Exhaust_Duct_Static_Pressure" ;
+    mvp:subsection "airflows_and_pressure" ;
+    mvp:unit unit:PA .
+
+bldg:LB101_130_GT101_MV a brick:Point,
+        brick:Supply_Air_Temperature_Sensor ;
+    rdfs:label "Supply Air Temperature" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GT101_MV" ;
+    mvp:role "Supply_Air_Temperature" ;
+    mvp:subsection "air_temperatures" ;
+    mvp:unit unit:DEG_C .
+
+bldg:LB101_130_GT401_MV a brick:Outside_Air_Temperature_Sensor,
+        brick:Point ;
+    rdfs:label "Outdoor Air Temperature AHU" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GT401_MV" ;
+    mvp:role "Outdoor_Air_Temperature_AHU" ;
+    mvp:subsection "air_temperatures" ;
+    mvp:unit unit:DEG_C .
+
+bldg:LB101_130_GT402_MV a brick:Air_Temperature_Sensor,
+        brick:Point ;
+    rdfs:label "Temperature After Heat Recovery" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GT402_MV" ;
+    mvp:role "Temperature_After_Heat_Recovery" ;
+    mvp:subsection "air_temperatures" ;
+    mvp:unit unit:DEG_C .
+
+bldg:LB101_130_GT403_MV a brick:Point,
+        brick:Return_Air_Temperature_Sensor ;
+    rdfs:label "Return or Exhaust Air Temperature" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GT403_MV" ;
+    mvp:role "Return_or_Exhaust_Air_Temperature" ;
+    mvp:subsection "air_temperatures" ;
+    mvp:unit unit:DEG_C .
+
+bldg:LB101_130_GT801_MV a brick:Air_Temperature_Sensor,
+        brick:Point ;
+    rdfs:label "Frost Protection Temperature" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GT801_MV" ;
+    mvp:role "Frost_Protection_Temperature" ;
+    mvp:subsection "air_temperatures" ;
+    mvp:unit unit:DEG_C .
+
+bldg:LB101_130_RVA01_SS a brick:Command,
+        brick:Point ;
+    rdfs:label "Heat Recovery Command" ;
+    brick:isPointOf bldg:Heat_Recovery_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_RVA01_SS" ;
+    mvp:role "Heat_Recovery_Command" ;
+    mvp:subsection "heat_recovery_and_coils" ;
+    mvp:unit unit:PERCENT .
+
+bldg:LB101_130_RVA01_T1 a brick:Point,
+        brick:Sensor ;
+    rdfs:label "Heat Recovery Efficiency" ;
+    brick:isPointOf bldg:Heat_Recovery_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_RVA01_T1" ;
+    mvp:role "Heat_Recovery_Efficiency" ;
+    mvp:subsection "heat_recovery_and_coils" ;
+    mvp:unit unit:PERCENT .
+
+bldg:LB101_130_ST201 a brick:Damper_Position_Status,
+        brick:Point ;
+    rdfs:label "Outdoor Air Damper OpenClosed" ;
+    brick:isPointOf bldg:Outdoor_Air_Damper_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_ST201" ;
+    mvp:role "Outdoor_Air_Damper_OpenClosed" ;
+    mvp:subsection "dampers" .
+
+bldg:LB101_130_ST202 a brick:Damper_Position_Status,
+        brick:Point ;
+    rdfs:label "Supply Air Damper OpenClosed" ;
+    brick:isPointOf bldg:Supply_Air_Damper_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_ST202" ;
+    mvp:role "Supply_Air_Damper_OpenClosed" ;
+    mvp:subsection "dampers" .
+
+bldg:LB101_130_ST203 a brick:Damper_Position_Status,
+        brick:Point ;
+    rdfs:label "Exhaust Air Damper OpenClosed" ;
+    brick:isPointOf bldg:Exhaust_Air_Damper_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_ST203" ;
+    mvp:role "Exhaust_Air_Damper_OpenClosed" ;
+    mvp:subsection "dampers" .
+
+bldg:LB101_130_ST204 a brick:Damper_Position_Status,
+        brick:Point ;
+    rdfs:label "Relief or Exhaust Damper OpenClosed" ;
+    brick:isPointOf bldg:Relief_Air_Damper_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_ST204" ;
+    mvp:role "Relief_or_Exhaust_Damper_OpenClosed" ;
+    mvp:subsection "dampers" .
+
+bldg:LB101_130_U201_F a brick:Frequency_Sensor,
+        brick:Point ;
+    rdfs:label "Supply Fan Frequency" ;
+    brick:isPointOf bldg:Supply_Fan_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_U201_F" ;
+    mvp:role "Supply_Fan_Frequency" ;
+    mvp:subsection "fans_and_energy" ;
+    mvp:unit unit:HZ .
+
+bldg:LB101_130_U202_F a brick:Frequency_Sensor,
+        brick:Point ;
+    rdfs:label "Return Fan Frequency" ;
+    brick:isPointOf bldg:Return_Fan_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:rawTag "KTH_A0043032_LB101_130_U202_F" ;
+    mvp:role "Return_Fan_Frequency" ;
+    mvp:subsection "fans_and_energy" ;
+    mvp:unit unit:HZ .
+
+bldg:RU420_420_OS101_BO a brick:Point,
+        brick:Temperature_Setpoint ;
+    rdfs:label "Zone Setpoint Adjustment" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU420_420_OS101_BO" ;
+    mvp:role "Zone_Setpoint_Adjustment" ;
+    mvp:subsection "RU420_420" .
+
+bldg:RU420_420_ST402_MV a brick:Exhaust_Air_Flow_Sensor,
+        brick:Point ;
+    rdfs:label "Zone Exhaust Airflow" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU420_420_ST402_MV" ;
+    mvp:role "Zone_Exhaust_Airflow" ;
+    mvp:subsection "RU420_420" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU550_550_OS101_BO a brick:Point,
+        brick:Temperature_Setpoint ;
+    rdfs:label "Zone Setpoint Adjustment" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU550_550_OS101_BO" ;
+    mvp:role "Zone_Setpoint_Adjustment" ;
+    mvp:subsection "RU550_550" .
+
+bldg:RU550_550_ST402_MV a brick:Exhaust_Air_Flow_Sensor,
+        brick:Point ;
+    rdfs:label "Zone Exhaust Airflow" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU550_550_ST402_MV" ;
+    mvp:role "Zone_Exhaust_Airflow" ;
+    mvp:subsection "RU550_550" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU611_611_OS101_BO a brick:Point,
+        brick:Temperature_Setpoint ;
+    rdfs:label "Zone Setpoint Adjustment" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU611_611_OS101_BO" ;
+    mvp:role "Zone_Setpoint_Adjustment" ;
+    mvp:subsection "RU611_611" .
+
+bldg:RU611_611_ST402_MV a brick:Exhaust_Air_Flow_Sensor,
+        brick:Point ;
+    rdfs:label "Zone Exhaust Airflow" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU611_611_ST402_MV" ;
+    mvp:role "Zone_Exhaust_Airflow" ;
+    mvp:subsection "RU611_611" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU620_620_OS101_BO a brick:Point,
+        brick:Temperature_Setpoint ;
+    rdfs:label "Zone Setpoint Adjustment" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU620_620_OS101_BO" ;
+    mvp:role "Zone_Setpoint_Adjustment" ;
+    mvp:subsection "RU620_620" .
+
+bldg:RU620_620_ST402_MV a brick:Exhaust_Air_Flow_Sensor,
+        brick:Point ;
+    rdfs:label "Zone Exhaust Airflow" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:rawTag "KTH_A0043032_RU620_620_ST402_MV" ;
+    mvp:role "Zone_Exhaust_Airflow" ;
+    mvp:subsection "RU620_620" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:VP101_120_GT4A1_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Heating Supply Temperature" ;
+    brick:isPointOf bldg:Heating_Circuit_VP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_VP101_120_GT4A1_MV" ;
+    mvp:role "Heating_Supply_Temperature" ;
+    mvp:subsection "heating_circuit" ;
+    mvp:unit unit:DEG_C .
+
+bldg:VP101_120_GT4B1_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Heating Return Temperature" ;
+    brick:isPointOf bldg:Heating_Circuit_VP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_VP101_120_GT4B1_MV" ;
+    mvp:role "Heating_Return_Temperature" ;
+    mvp:subsection "heating_circuit" ;
+    mvp:unit unit:DEG_C .
+
+bldg:VP101_120_MO401_FM a brick:Point,
+        brick:Water_Flow_Sensor ;
+    rdfs:label "Heating Water Flow" ;
+    brick:isPointOf bldg:Heating_Circuit_VP101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_VP101_120_MO401_FM" ;
+    mvp:role "Heating_Water_Flow" ;
+    mvp:subsection "heating_circuit" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:VS101_120_GP101_MV a brick:Differential_Pressure_Sensor,
+        brick:Point ;
+    rdfs:label "Ventilation Heating Differential Pressure" ;
+    brick:isPointOf bldg:Ventilation_Heating_Subcircuit_VS101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_VS101_120_GP101_MV" ;
+    mvp:role "Ventilation_Heating_Differential_Pressure" ;
+    mvp:subsection "ventilation_heating_subcircuit" ;
+    mvp:unit unit:KiloPA .
+
+bldg:VS101_120_GT101_MV a brick:Point,
+        brick:Water_Temperature_Sensor ;
+    rdfs:label "Ventilation Heating Supply Temperature" ;
+    brick:isPointOf bldg:Ventilation_Heating_Subcircuit_VS101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "KTH_A0043032_VS101_120_GT101_MV" ;
+    mvp:role "Ventilation_Heating_Supply_Temperature" ;
+    mvp:subsection "ventilation_heating_subcircuit" .
+
+bldg:VS101_PV101_Motoreffekt a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Ventilation Heating Pump Power" ;
+    brick:isPointOf bldg:Ventilation_Heating_Subcircuit_VS101 ;
+    mvp:category "energy" ;
+    mvp:rawTag "43-32/VS101/PV101/Motoreffekt" ;
+    mvp:role "Ventilation_Heating_Pump_Power" ;
+    mvp:subsection "ventilation_heating_subcircuit" ;
+    mvp:unit unit:KiloW .
+
+bldg:Variable_Specific_Fan_Power a mvp:Variable ;
+    rdfs:label "Specific Fan Power" ;
+    mvp:observedBy bldg:LB101_130_SFP_MV .
+
+bldg:AHU_Electricity a brick:Electrical_System ;
+    rdfs:label "AHU electricity / fan energy" ;
+    brick:hasPoint bldg:AS101_120_MX41_EM ;
+    brick:isPartOf bldg:Energy_System ;
+    mvp:usesPoint bldg:LB101_130_SFP_MV,
+        bldg:LB101_130_U201_P,
+        bldg:LB101_130_U202_P .
+
+bldg:Exhaust_Air_Damper_LB101 a brick:Exhaust_Damper ;
+    rdfs:label "Exhaust Air Damper LB101" ;
+    brick:hasPoint bldg:LB101_130_ST203 ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:Floor_4 a brick:Floor ;
+    rdfs:label "Floor 4" ;
+    brick:hasPart bldg:Room_RU420_420 ;
+    brick:isPartOf bldg:KTH_A0043032 .
+
+bldg:Floor_5 a brick:Floor ;
+    rdfs:label "Floor 5" ;
+    brick:hasPart bldg:Room_RU550_550 ;
+    brick:isPartOf bldg:KTH_A0043032 .
+
+bldg:KB101_120_SV401_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Cooling Valve Command" ;
+    brick:isPointOf bldg:Cooling_Subcircuit_KB101 ;
+    mvp:category "energy" ;
+    mvp:observes bldg:Variable_Cooling_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_KB101_120_SV401_SS" ;
+    mvp:role "Cooling_Valve_Command" ;
+    mvp:subsection "cooling_subcircuit" ;
+    mvp:unit unit:PERCENT .
+
+bldg:KP101_120_MO401_EF a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Cooling Meter Instantaneous Power" ;
+    brick:isPointOf bldg:Cooling_Circuit_KP101 ;
+    mvp:category "energy" ;
+    mvp:observes bldg:Variable_Cooling_Energy ;
+    mvp:rawTag "KTH_A0043032_KP101_120_MO401_EF" ;
+    mvp:role "Cooling_Meter_Instantaneous_Power" ;
+    mvp:subsection "cooling_circuit" ;
+    mvp:unit unit:KiloW .
+
+bldg:LB101_130_GF401_MV a brick:Point,
+        brick:Supply_Air_Flow_Sensor ;
+    rdfs:label "Supply Airflow" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_AHU_Supply_Airflow ;
+    mvp:rawTag "KTH_A0043032_LB101_130_GF401_MV" ;
+    mvp:role "Supply_Airflow" ;
+    mvp:subsection "airflows_and_pressure" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:LB101_130_SV201_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Heating Coil Valve Command" ;
+    brick:isPointOf bldg:Heating_Coil_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_LB101_130_SV201_SS" ;
+    mvp:role "Heating_Coil_Valve_Command" ;
+    mvp:subsection "heat_recovery_and_coils" ;
+    mvp:unit unit:PERCENT .
+
+bldg:LB101_130_SV401_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Cooling Coil Valve Command" ;
+    brick:isPointOf bldg:Cooling_Coil_LB101 ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_Cooling_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_LB101_130_SV401_SS" ;
+    mvp:role "Cooling_Coil_Valve_Command" ;
+    mvp:subsection "heat_recovery_and_coils" ;
+    mvp:unit unit:PERCENT .
+
+bldg:Outdoor_Air_Damper_LB101 a brick:Outside_Damper ;
+    rdfs:label "Outdoor Air Damper LB101" ;
+    brick:hasPoint bldg:LB101_130_ST201 ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:RU420_420_GQ101_MV a brick:CO2_Sensor,
+        brick:Point ;
+    rdfs:label "Zone CO2" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_CO2 ;
+    mvp:rawTag "KTH_A0043032_RU420_420_GQ101_MV" ;
+    mvp:role "Zone_CO2" ;
+    mvp:subsection "RU420_420" ;
+    mvp:unit unit:PPM .
+
+bldg:RU420_420_ST401_MV a brick:Point,
+        brick:Supply_Air_Flow_Sensor ;
+    rdfs:label "Zone Supply Airflow" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Supply_Airflow ;
+    mvp:rawTag "KTH_A0043032_RU420_420_ST401_MV" ;
+    mvp:role "Zone_Supply_Airflow" ;
+    mvp:subsection "RU420_420" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU420_420_SV201_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Zone Heating Valve Command" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_RU420_420_SV201_SS" ;
+    mvp:role "Zone_Heating_Valve_Command" ;
+    mvp:subsection "RU420_420" ;
+    mvp:unit unit:PERCENT .
+
+bldg:RU550_550_GQ101_MV a brick:CO2_Sensor,
+        brick:Point ;
+    rdfs:label "Zone CO2" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_CO2 ;
+    mvp:rawTag "KTH_A0043032_RU550_550_GQ101_MV" ;
+    mvp:role "Zone_CO2" ;
+    mvp:subsection "RU550_550" ;
+    mvp:unit unit:PPM .
+
+bldg:RU550_550_ST401_MV a brick:Point,
+        brick:Supply_Air_Flow_Sensor ;
+    rdfs:label "Zone Supply Airflow" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Supply_Airflow ;
+    mvp:rawTag "KTH_A0043032_RU550_550_ST401_MV" ;
+    mvp:role "Zone_Supply_Airflow" ;
+    mvp:subsection "RU550_550" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU550_550_SV201_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Zone Heating Valve Command" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_RU550_550_SV201_SS" ;
+    mvp:role "Zone_Heating_Valve_Command" ;
+    mvp:subsection "RU550_550" ;
+    mvp:unit unit:PERCENT .
+
+bldg:RU611_611_GQ101_MV a brick:CO2_Sensor,
+        brick:Point ;
+    rdfs:label "Zone CO2" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_CO2 ;
+    mvp:rawTag "KTH_A0043032_RU611_611_GQ101_MV" ;
+    mvp:role "Zone_CO2" ;
+    mvp:subsection "RU611_611" ;
+    mvp:unit unit:PPM .
+
+bldg:RU611_611_ST401_MV a brick:Point,
+        brick:Supply_Air_Flow_Sensor ;
+    rdfs:label "Zone Supply Airflow" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Supply_Airflow ;
+    mvp:rawTag "KTH_A0043032_RU611_611_ST401_MV" ;
+    mvp:role "Zone_Supply_Airflow" ;
+    mvp:subsection "RU611_611" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU611_611_SV201_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Zone Heating Valve Command" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_RU611_611_SV201_SS" ;
+    mvp:role "Zone_Heating_Valve_Command" ;
+    mvp:subsection "RU611_611" ;
+    mvp:unit unit:PERCENT .
+
+bldg:RU620_620_GQ101_MV a brick:CO2_Sensor,
+        brick:Point ;
+    rdfs:label "Zone CO2" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_CO2 ;
+    mvp:rawTag "KTH_A0043032_RU620_620_GQ101_MV" ;
+    mvp:role "Zone_CO2" ;
+    mvp:subsection "RU620_620" ;
+    mvp:unit unit:PPM .
+
+bldg:RU620_620_ST401_MV a brick:Point,
+        brick:Supply_Air_Flow_Sensor ;
+    rdfs:label "Zone Supply Airflow" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Supply_Airflow ;
+    mvp:rawTag "KTH_A0043032_RU620_620_ST401_MV" ;
+    mvp:role "Zone_Supply_Airflow" ;
+    mvp:subsection "RU620_620" ;
+    mvp:unit unit:L-PER-SEC .
+
+bldg:RU620_620_SV201_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Zone Heating Valve Command" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_RU620_620_SV201_SS" ;
+    mvp:role "Zone_Heating_Valve_Command" ;
+    mvp:subsection "RU620_620" ;
+    mvp:unit unit:PERCENT .
+
+bldg:Relief_Air_Damper_LB101 a brick:Relief_Damper ;
+    rdfs:label "Relief Air Damper LB101" ;
+    brick:hasPoint bldg:LB101_130_ST204 ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:Room_RU420_420 a brick:Room ;
+    rdfs:label "Room 4.20 — Lecture Room" ;
+    brick:isPartOf bldg:Floor_4,
+        bldg:Zone_RU420_420 .
+
+bldg:Room_RU550_550 a brick:Room ;
+    rdfs:label "Room 5.50 — Lecture Room" ;
+    brick:isPartOf bldg:Floor_5,
+        bldg:Zone_RU550_550 .
+
+bldg:Room_RU611_611 a brick:Room ;
+    rdfs:label "Room 6.11 — Lecture Room" ;
+    brick:isPartOf bldg:Floor_6,
+        bldg:Zone_RU611_611 .
+
+bldg:Room_RU620_620 a brick:Room ;
+    rdfs:label "Room 6.20 — Lecture Room" ;
+    brick:isPartOf bldg:Floor_6,
+        bldg:Zone_RU620_620 .
+
+bldg:Supply_Air_Damper_LB101 a brick:Damper ;
+    rdfs:label "Supply Air Damper LB101" ;
+    brick:hasPoint bldg:LB101_130_ST202 ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:VP101_120_MO401_EF a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Heating Meter Instantaneous Power" ;
+    brick:isPointOf bldg:Heating_Circuit_VP101 ;
+    mvp:category "energy" ;
+    mvp:observes bldg:Variable_Heating_Energy ;
+    mvp:rawTag "KTH_A0043032_VP101_120_MO401_EF" ;
+    mvp:role "Heating_Meter_Instantaneous_Power" ;
+    mvp:subsection "heating_circuit" ;
+    mvp:unit unit:KiloW .
+
+bldg:VS101_120_SV101_SS a brick:Point,
+        brick:Valve_Position_Command ;
+    rdfs:label "Ventilation Heating Valve Command" ;
+    brick:isPointOf bldg:Ventilation_Heating_Subcircuit_VS101 ;
+    mvp:category "energy" ;
+    mvp:observes bldg:Variable_Heating_Valve_Command ;
+    mvp:rawTag "KTH_A0043032_VS101_120_SV101_SS" ;
+    mvp:role "Ventilation_Heating_Valve_Command" ;
+    mvp:subsection "ventilation_heating_subcircuit" ;
+    mvp:unit unit:PERCENT .
+
+bldg:AS101_120_MX41_EM a brick:Energy_Sensor,
+        brick:Point ;
+    rdfs:label "Total AHU Electricity" ;
+    brick:isPointOf bldg:AHU_Electricity ;
+    mvp:category "energy" ;
+    mvp:observes bldg:Variable_Total_AHU_Electricity ;
+    mvp:rawTag "KTH_A0043032_AS101_120_MX41_EM" ;
+    mvp:role "Total_AHU_Electricity" ;
+    mvp:subsection "ahu_electricity" ;
+    mvp:unit unit:KiloW_HR .
+
+bldg:Floor_6 a brick:Floor ;
+    rdfs:label "Floor 6" ;
+    brick:hasPart bldg:Room_RU611_611,
+        bldg:Room_RU620_620 ;
+    brick:isPartOf bldg:KTH_A0043032 .
+
+bldg:Heat_Recovery_LB101 a brick:Heat_Exchanger ;
+    rdfs:label "Heat Recovery LB101" ;
+    brick:hasPoint bldg:LB101_130_RVA01_SS,
+        bldg:LB101_130_RVA01_T1 ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:RU420_420_GT101_MV a brick:Point,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Zone or Return Air Temperature" ;
+    brick:isPointOf bldg:Zone_RU420_420 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Temperature,
+        bldg:Variable_Zone_Temperature_Error ;
+    mvp:rawTag "KTH_A0043032_RU420_420_GT101_MV" ;
+    mvp:role "Zone_or_Return_Air_Temperature" ;
+    mvp:subsection "RU420_420" ;
+    mvp:unit unit:DEG_C .
+
+bldg:RU550_550_GT101_MV a brick:Point,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Zone or Return Air Temperature" ;
+    brick:isPointOf bldg:Zone_RU550_550 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Temperature,
+        bldg:Variable_Zone_Temperature_Error ;
+    mvp:rawTag "KTH_A0043032_RU550_550_GT101_MV" ;
+    mvp:role "Zone_or_Return_Air_Temperature" ;
+    mvp:subsection "RU550_550" ;
+    mvp:unit unit:DEG_C .
+
+bldg:RU611_611_GT101_MV a brick:Point,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Zone or Return Air Temperature" ;
+    brick:isPointOf bldg:Zone_RU611_611 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Temperature,
+        bldg:Variable_Zone_Temperature_Error ;
+    mvp:rawTag "KTH_A0043032_RU611_611_GT101_MV" ;
+    mvp:role "Zone_or_Return_Air_Temperature" ;
+    mvp:subsection "RU611_611" ;
+    mvp:unit unit:DEG_C .
+
+bldg:RU620_620_GT101_MV a brick:Point,
+        brick:Zone_Air_Temperature_Sensor ;
+    rdfs:label "Zone or Return Air Temperature" ;
+    brick:isPointOf bldg:Zone_RU620_620 ;
+    mvp:category "zones" ;
+    mvp:observes bldg:Variable_Zone_Temperature,
+        bldg:Variable_Zone_Temperature_Error ;
+    mvp:rawTag "KTH_A0043032_RU620_620_GT101_MV" ;
+    mvp:role "Zone_or_Return_Air_Temperature" ;
+    mvp:subsection "RU620_620" ;
+    mvp:unit unit:DEG_C .
+
+bldg:Return_Fan_LB101 a brick:Return_Fan ;
+    rdfs:label "Return Fan LB101" ;
+    brick:hasPoint bldg:LB101_130_U202_F,
+        bldg:LB101_130_U202_P ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:Supply_Fan_LB101 a brick:Supply_Fan ;
+    rdfs:label "Supply Fan LB101" ;
+    brick:hasPoint bldg:LB101_130_U201_F,
+        bldg:LB101_130_U201_P ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:Variable_Cooling_Energy a mvp:Variable ;
+    rdfs:label "Cooling Energy" ;
+    mvp:observedBy bldg:KP101_120_MO401_EF .
+
+bldg:Variable_Cooling_Valve_Command a mvp:Variable ;
+    rdfs:label "Cooling Valve Command" ;
+    mvp:increases bldg:Variable_Cooling_Energy ;
+    mvp:observedBy bldg:KB101_120_SV401_SS,
+        bldg:LB101_130_SV401_SS .
+
+bldg:Variable_Heating_Energy a mvp:Variable ;
+    rdfs:label "Heating Energy" ;
+    mvp:observedBy bldg:VP101_120_MO401_EF .
+
+bldg:Variable_Total_AHU_Electricity a mvp:Variable ;
+    rdfs:label "Total AHU Electricity" ;
+    mvp:observedBy bldg:AS101_120_MX41_EM .
+
+bldg:Cooling_Coil_LB101 a brick:Cooling_Coil ;
+    rdfs:label "Cooling Coil LB101" ;
+    brick:hasPoint bldg:LB101_130_SV401_SS ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:Heating_Coil_LB101 a brick:Heating_Coil ;
+    rdfs:label "Heating Coil LB101" ;
+    brick:hasPoint bldg:LB101_130_SV201_SS ;
+    brick:isPartOf bldg:AHU_LB101 .
+
+bldg:LB101_130_SFP_MV a brick:Point,
+        brick:Sensor ;
+    rdfs:label "Specific Fan Power" ;
+    brick:isPointOf bldg:AHU_LB101 ;
+    mvp:alsoRole "AHU_Specific_Fan_Power" ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_Specific_Fan_Power ;
+    mvp:rawTag "KTH_A0043032_LB101_130_SFP_MV" ;
+    mvp:role "Specific_Fan_Power" ;
+    mvp:subsection "fans_and_energy" ;
+    mvp:unit unit:KiloW-PER-M3-PER-SEC .
+
+bldg:LB101_130_U201_P a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Supply Fan Power" ;
+    brick:isPointOf bldg:Supply_Fan_LB101 ;
+    mvp:alsoRole "Supply_Fan_Power" ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_Fan_Power ;
+    mvp:rawTag "KTH_A0043032_LB101_130_U201_P" ;
+    mvp:role "Supply_Fan_Power" ;
+    mvp:subsection "fans_and_energy" ;
+    mvp:unit unit:KiloW .
+
+bldg:LB101_130_U202_P a brick:Point,
+        brick:Power_Sensor ;
+    rdfs:label "Return Fan Power" ;
+    brick:isPointOf bldg:Return_Fan_LB101 ;
+    mvp:alsoRole "Return_Fan_Power" ;
+    mvp:category "ahu_airside" ;
+    mvp:observes bldg:Variable_Fan_Power ;
+    mvp:rawTag "KTH_A0043032_LB101_130_U202_P" ;
+    mvp:role "Return_Fan_Power" ;
+    mvp:subsection "fans_and_energy" ;
+    mvp:unit unit:KiloW .
+
+bldg:Variable_AHU_Supply_Airflow a mvp:Variable ;
+    rdfs:label "AHU Supply Airflow" ;
+    mvp:increases bldg:Variable_Fan_Power ;
+    mvp:observedBy bldg:LB101_130_GF401_MV .
+
+bldg:Variable_Zone_Temperature a mvp:Variable ;
+    rdfs:label "Zone Temperature" ;
+    mvp:observedBy bldg:RU420_420_GT101_MV,
+        bldg:RU550_550_GT101_MV,
+        bldg:RU611_611_GT101_MV,
+        bldg:RU620_620_GT101_MV .
+
+bldg:Cooling_Circuit_KP101 a brick:Cooling_System ;
+    rdfs:label "Cooling meter circuit KP101" ;
+    brick:feeds bldg:Cooling_Coil_LB101 ;
+    brick:hasPoint bldg:KP101_120_GT4A1_MV,
+        bldg:KP101_120_GT4B1_MV,
+        bldg:KP101_120_MO401_EF,
+        bldg:KP101_120_MO401_FM ;
+    brick:isPartOf bldg:Energy_System .
+
+bldg:Cooling_Subcircuit_KB101 a brick:Cooling_System ;
+    rdfs:label "Cooling subcircuit KB101" ;
+    brick:feeds bldg:Cooling_Coil_LB101 ;
+    brick:hasPoint bldg:KB101_120_GP101_MV,
+        bldg:KB101_120_GT101_MV,
+        bldg:KB101_120_SV401_SS,
+        bldg:KB101_PK101_Motoreffekt ;
+    brick:isPartOf bldg:Energy_System .
+
+bldg:Heating_Circuit_VP101 a brick:Heating_System ;
+    rdfs:label "Heating meter circuit VP101" ;
+    brick:feeds bldg:Heating_Coil_LB101 ;
+    brick:hasPoint bldg:VP101_120_GT4A1_MV,
+        bldg:VP101_120_GT4B1_MV,
+        bldg:VP101_120_MO401_EF,
+        bldg:VP101_120_MO401_FM ;
+    brick:isPartOf bldg:Energy_System .
+
+bldg:Variable_Airflow_Demand a mvp:Variable ;
+    rdfs:label "Airflow Demand" ;
+    mvp:increases bldg:Variable_Zone_Supply_Airflow .
+
+bldg:Variable_Fan_Power a mvp:Variable ;
+    rdfs:label "Fan Power" ;
+    mvp:contributesTo bldg:Variable_Total_AHU_Electricity ;
+    mvp:observedBy bldg:LB101_130_U201_P,
+        bldg:LB101_130_U202_P .
+
+bldg:Variable_Zone_CO2 a mvp:Variable ;
+    rdfs:label "Zone CO2" ;
+    mvp:increases bldg:Variable_Airflow_Demand ;
+    mvp:observedBy bldg:RU420_420_GQ101_MV,
+        bldg:RU550_550_GQ101_MV,
+        bldg:RU611_611_GQ101_MV,
+        bldg:RU620_620_GQ101_MV .
+
+bldg:Variable_Zone_Temperature_Error a mvp:Variable ;
+    rdfs:label "Zone Temperature Error" ;
+    mvp:increases bldg:Variable_Airflow_Demand ;
+    mvp:observedBy bldg:RU420_420_GT101_MV,
+        bldg:RU550_550_GT101_MV,
+        bldg:RU611_611_GT101_MV,
+        bldg:RU620_620_GT101_MV .
+
+bldg:Ventilation_Heating_Subcircuit_VS101 a brick:Heating_System ;
+    rdfs:label "Ventilation heating subcircuit VS101" ;
+    brick:feeds bldg:Heating_Coil_LB101 ;
+    brick:hasPoint bldg:VS101_120_GP101_MV,
+        bldg:VS101_120_GT101_MV,
+        bldg:VS101_120_SV101_SS,
+        bldg:VS101_PV101_Motoreffekt ;
+    brick:isPartOf bldg:Energy_System .
+
+bldg:Energy_System a brick:Energy_System ;
+    rdfs:label "Energy System" ;
+    brick:hasPart bldg:AHU_Electricity,
+        bldg:Cooling_Circuit_KP101,
+        bldg:Cooling_Subcircuit_KB101,
+        bldg:Heating_Circuit_VP101,
+        bldg:Ventilation_Heating_Subcircuit_VS101 ;
+    brick:isPartOf bldg:KTH_A0043032 .
+
+bldg:KTH_A0043032 a brick:Building ;
+    rdfs:label "KTH A0043032" ;
+    brick:hasPart bldg:AHU_LB101,
+        bldg:Energy_System,
+        bldg:Floor_4,
+        bldg:Floor_5,
+        bldg:Floor_6 ;
+    brick:hasPoint bldg:AS101_120_GT301_MV .
+
+bldg:Variable_Heating_Valve_Command a mvp:Variable ;
+    rdfs:label "Heating Valve Command" ;
+    mvp:increases bldg:Variable_Heating_Energy ;
+    mvp:observedBy bldg:LB101_130_SV201_SS,
+        bldg:RU420_420_SV201_SS,
+        bldg:RU550_550_SV201_SS,
+        bldg:RU611_611_SV201_SS,
+        bldg:RU620_620_SV201_SS,
+        bldg:VS101_120_SV101_SS .
+
+bldg:Variable_Zone_Supply_Airflow a mvp:Variable ;
+    rdfs:label "Zone Supply Airflow" ;
+    mvp:observedBy bldg:RU420_420_ST401_MV,
+        bldg:RU550_550_ST401_MV,
+        bldg:RU611_611_ST401_MV,
+        bldg:RU620_620_ST401_MV ;
+    mvp:rollsUpTo bldg:Variable_AHU_Supply_Airflow .
+
+bldg:Zone_RU420_420 a brick:HVAC_Zone ;
+    rdfs:label "HVAC zone for Room 4.20 — Lecture Room" ;
+    brick:hasPart bldg:Room_RU420_420 ;
+    brick:hasPoint bldg:RU420_420_GQ101_MV,
+        bldg:RU420_420_GT101_MV,
+        bldg:RU420_420_OS101_BO,
+        bldg:RU420_420_ST401_MV,
+        bldg:RU420_420_ST402_MV,
+        bldg:RU420_420_SV201_SS ;
+    brick:isFedBy bldg:AHU_LB101 .
+
+bldg:Zone_RU550_550 a brick:HVAC_Zone ;
+    rdfs:label "HVAC zone for Room 5.50 — Lecture Room" ;
+    brick:hasPart bldg:Room_RU550_550 ;
+    brick:hasPoint bldg:RU550_550_GQ101_MV,
+        bldg:RU550_550_GT101_MV,
+        bldg:RU550_550_OS101_BO,
+        bldg:RU550_550_ST401_MV,
+        bldg:RU550_550_ST402_MV,
+        bldg:RU550_550_SV201_SS ;
+    brick:isFedBy bldg:AHU_LB101 .
+
+bldg:Zone_RU611_611 a brick:HVAC_Zone ;
+    rdfs:label "HVAC zone for Room 6.11 — Lecture Room" ;
+    brick:hasPart bldg:Room_RU611_611 ;
+    brick:hasPoint bldg:RU611_611_GQ101_MV,
+        bldg:RU611_611_GT101_MV,
+        bldg:RU611_611_OS101_BO,
+        bldg:RU611_611_ST401_MV,
+        bldg:RU611_611_ST402_MV,
+        bldg:RU611_611_SV201_SS ;
+    brick:isFedBy bldg:AHU_LB101 .
+
+bldg:Zone_RU620_620 a brick:HVAC_Zone ;
+    rdfs:label "HVAC zone for Room 6.20 — Lecture Room" ;
+    brick:hasPart bldg:Room_RU620_620 ;
+    brick:hasPoint bldg:RU620_620_GQ101_MV,
+        bldg:RU620_620_GT101_MV,
+        bldg:RU620_620_OS101_BO,
+        bldg:RU620_620_ST401_MV,
+        bldg:RU620_620_ST402_MV,
+        bldg:RU620_620_SV201_SS ;
+    brick:isFedBy bldg:AHU_LB101 .
+
+bldg:AHU_LB101 a brick:AHU ;
+    rdfs:label "LB101" ;
+    brick:feeds bldg:Zone_RU420_420,
+        bldg:Zone_RU550_550,
+        bldg:Zone_RU611_611,
+        bldg:Zone_RU620_620 ;
+    brick:hasPart bldg:Cooling_Coil_LB101,
+        bldg:Exhaust_Air_Damper_LB101,
+        bldg:Heat_Recovery_LB101,
+        bldg:Heating_Coil_LB101,
+        bldg:Outdoor_Air_Damper_LB101,
+        bldg:Relief_Air_Damper_LB101,
+        bldg:Return_Fan_LB101,
+        bldg:Supply_Air_Damper_LB101,
+        bldg:Supply_Fan_LB101 ;
+    brick:hasPoint bldg:LB101_130_GF401_MV,
+        bldg:LB101_130_GF402_MV,
+        bldg:LB101_130_GP101_MV,
+        bldg:LB101_130_GP102_MV,
+        bldg:LB101_130_GT101_MV,
+        bldg:LB101_130_GT401_MV,
+        bldg:LB101_130_GT402_MV,
+        bldg:LB101_130_GT403_MV,
+        bldg:LB101_130_GT801_MV,
+        bldg:LB101_130_SFP_MV ;
+    brick:isPartOf bldg:KTH_A0043032 .
+

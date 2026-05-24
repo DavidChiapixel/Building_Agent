@@ -1,0 +1,187 @@
+{
+  "building": "KTH_A0043032",
+  "description": "MVP point taxonomy for KTH building 43:32 — AHU LB101 air-side, zone-level, and energy circuits",
+  "categories": {
+
+    "outdoor": {
+      "label": "Outdoor Environment",
+      "points": {
+        "KTH_A0043032_AS101_120_GT301_MV": {
+          "name": "Outdoor_Air_Temperature",
+          "unit_hint": "°C"
+        }
+      }
+    },
+
+    "ahu_airside": {
+      "label": "AHU Air-Side Physics",
+      "ahu_id": "LB101",
+      "subsections": {
+
+        "air_temperatures": {
+          "label": "Air Temperatures",
+          "points": {
+            "KTH_A0043032_LB101_130_GT101_MV": { "name": "Supply_Air_Temperature" },
+            "KTH_A0043032_LB101_130_GT401_MV": { "name": "Outdoor_Air_Temperature_AHU" },
+            "KTH_A0043032_LB101_130_GT402_MV": { "name": "Temperature_After_Heat_Recovery" },
+            "KTH_A0043032_LB101_130_GT403_MV": { "name": "Return_or_Exhaust_Air_Temperature" },
+            "KTH_A0043032_LB101_130_GT801_MV": { "name": "Frost_Protection_Temperature" }
+          }
+        },
+
+        "airflows_and_pressure": {
+          "label": "Airflows & Duct Pressure",
+          "points": {
+            "KTH_A0043032_LB101_130_GF401_MV": { "name": "Supply_Airflow" },
+            "KTH_A0043032_LB101_130_GF402_MV": { "name": "Exhaust_Airflow" },
+            "KTH_A0043032_LB101_130_GP101_MV": { "name": "Supply_Duct_Static_Pressure" },
+            "KTH_A0043032_LB101_130_GP102_MV": { "name": "Exhaust_Duct_Static_Pressure" }
+          }
+        },
+
+        "fans_and_energy": {
+          "label": "Energy & Fan Behavior",
+          "points": {
+            "KTH_A0043032_LB101_130_SFP_MV":  { "name": "Specific_Fan_Power", "access": "read_only" },
+            "KTH_A0043032_LB101_130_U201_F":   { "name": "Supply_Fan_Frequency" },
+            "KTH_A0043032_LB101_130_U201_P":   { "name": "Supply_Fan_Power" },
+            "KTH_A0043032_LB101_130_U202_F":   { "name": "Return_Fan_Frequency" },
+            "KTH_A0043032_LB101_130_U202_P":   { "name": "Return_Fan_Power" }
+          }
+        },
+
+        "heat_recovery_and_coils": {
+          "label": "Heat Recovery & Coils",
+          "points": {
+            "KTH_A0043032_LB101_130_RVA01_SS": { "name": "Heat_Recovery_Command" },
+            "KTH_A0043032_LB101_130_RVA01_T1": { "name": "Heat_Recovery_Efficiency", "note": "Two sensors exist — one from-side, one to-side" },
+            "KTH_A0043032_LB101_130_SV201_SS": { "name": "Heating_Coil_Valve_Command" },
+            "KTH_A0043032_LB101_130_SV401_SS": { "name": "Cooling_Coil_Valve_Command" }
+          }
+        },
+
+        "dampers": {
+          "label": "Dampers / Interlocks",
+          "note": "No direct control access — suffix pattern io / io1 / is1",
+          "points": {
+            "KTH_A0043032_LB101_130_ST201": { "name": "Outdoor_Air_Damper_OpenClosed" },
+            "KTH_A0043032_LB101_130_ST202": { "name": "Supply_Air_Damper_OpenClosed" },
+            "KTH_A0043032_LB101_130_ST203": { "name": "Exhaust_Air_Damper_OpenClosed" },
+            "KTH_A0043032_LB101_130_ST204": { "name": "Relief_or_Exhaust_Damper_OpenClosed" }
+          }
+        }
+      }
+    },
+
+    "zones": {
+      "label": "Zone-Level Points",
+      "rooms": {
+
+        "RU420_420": {
+          "label": "Room 4.20 — Lecture Room",
+          "role": "strongest MVP room",
+          "points": {
+            "KTH_A0043032_RU420_420_GT101_MV": { "name": "Zone_or_Return_Air_Temperature" },
+            "KTH_A0043032_RU420_420_GQ101_MV": { "name": "Zone_CO2" },
+            "KTH_A0043032_RU420_420_OS101_BO": { "name": "Zone_Setpoint_Adjustment" },
+            "KTH_A0043032_RU420_420_ST401_MV": { "name": "Zone_Supply_Airflow" },
+            "KTH_A0043032_RU420_420_ST402_MV": { "name": "Zone_Exhaust_Airflow" },
+            "KTH_A0043032_RU420_420_SV201_SS": { "name": "Zone_Heating_Valve_Command" }
+          }
+        },
+
+        "RU550_550": {
+          "label": "Room 5.50 — Lecture Room",
+          "points": {
+            "KTH_A0043032_RU550_550_GT101_MV": { "name": "Zone_or_Return_Air_Temperature" },
+            "KTH_A0043032_RU550_550_GQ101_MV": { "name": "Zone_CO2" },
+            "KTH_A0043032_RU550_550_OS101_BO": { "name": "Zone_Setpoint_Adjustment" },
+            "KTH_A0043032_RU550_550_ST401_MV": { "name": "Zone_Supply_Airflow" },
+            "KTH_A0043032_RU550_550_ST402_MV": { "name": "Zone_Exhaust_Airflow" },
+            "KTH_A0043032_RU550_550_SV201_SS": { "name": "Zone_Heating_Valve_Command" }
+          }
+        },
+
+        "RU611_611": {
+          "label": "Room 6.11 — Lecture Room",
+          "points": {
+            "KTH_A0043032_RU611_611_GT101_MV": { "name": "Zone_or_Return_Air_Temperature" },
+            "KTH_A0043032_RU611_611_GQ101_MV": { "name": "Zone_CO2" },
+            "KTH_A0043032_RU611_611_OS101_BO": { "name": "Zone_Setpoint_Adjustment" },
+            "KTH_A0043032_RU611_611_ST401_MV": { "name": "Zone_Supply_Airflow" },
+            "KTH_A0043032_RU611_611_ST402_MV": { "name": "Zone_Exhaust_Airflow" },
+            "KTH_A0043032_RU611_611_SV201_SS": { "name": "Zone_Heating_Valve_Command" }
+          }
+        },
+
+        "RU620_620": {
+          "label": "Room 6.20 — Lecture Room",
+          "points": {
+            "KTH_A0043032_RU620_620_GT101_MV": { "name": "Zone_or_Return_Air_Temperature" },
+            "KTH_A0043032_RU620_620_GQ101_MV": { "name": "Zone_CO2" },
+            "KTH_A0043032_RU620_620_OS101_BO": { "name": "Zone_Setpoint_Adjustment" },
+            "KTH_A0043032_RU620_620_ST401_MV": { "name": "Zone_Supply_Airflow" },
+            "KTH_A0043032_RU620_620_ST402_MV": { "name": "Zone_Exhaust_Airflow" },
+            "KTH_A0043032_RU620_620_SV201_SS": { "name": "Zone_Heating_Valve_Command" }
+          }
+        }
+      }
+    },
+
+    "energy": {
+      "label": "Energy & Hydronic Circuits",
+      "subsections": {
+
+        "ahu_electricity": {
+          "label": "AHU Electricity / Fan Energy",
+          "points": {
+            "KTH_A0043032_LB101_130_SFP_MV":   { "name": "AHU_Specific_Fan_Power" },
+            "KTH_A0043032_LB101_130_U201_P":    { "name": "Supply_Fan_Power" },
+            "KTH_A0043032_LB101_130_U202_P":    { "name": "Return_Fan_Power" },
+            "KTH_A0043032_AS101_120_MX41_EM":   { "name": "Total_AHU_Electricity" }
+          }
+        },
+
+        "heating_circuit": {
+          "label": "Heating Energy / Hydronic Heating",
+          "points": {
+            "KTH_A0043032_VP101_120_MO401_EF":  { "name": "Heating_Meter_Instantaneous_Power" },
+            "KTH_A0043032_VP101_120_MO401_FM":  { "name": "Heating_Water_Flow" },
+            "KTH_A0043032_VP101_120_GT4A1_MV":  { "name": "Heating_Supply_Temperature" },
+            "KTH_A0043032_VP101_120_GT4B1_MV":  { "name": "Heating_Return_Temperature" }
+          }
+        },
+
+        "cooling_circuit": {
+          "label": "Cooling Energy / Chilled Water",
+          "points": {
+            "KTH_A0043032_KP101_120_MO401_EF":  { "name": "Cooling_Meter_Instantaneous_Power" },
+            "KTH_A0043032_KP101_120_MO401_FM":  { "name": "Cooling_Water_Flow" },
+            "KTH_A0043032_KP101_120_GT4A1_MV":  { "name": "Cooling_Supply_Temperature" },
+            "KTH_A0043032_KP101_120_GT4B1_MV":  { "name": "Cooling_Return_Temperature" }
+          }
+        },
+
+        "ventilation_heating_subcircuit": {
+          "label": "Ventilation Heating Circuit (VS101)",
+          "points": {
+            "43-32/VS101/PV101/Motoreffekt":             { "name": "Ventilation_Heating_Pump_Power" },
+            "KTH_A0043032_VS101_120_GP101_MV":           { "name": "Ventilation_Heating_Differential_Pressure" },
+            "KTH_A0043032_VS101_120_GT101_MV":           { "name": "Ventilation_Heating_Supply_Temperature" },
+            "KTH_A0043032_VS101_120_SV101_SS":           { "name": "Ventilation_Heating_Valve_Command" }
+          }
+        },
+
+        "cooling_subcircuit": {
+          "label": "Cooling Circuit (KB101)",
+          "points": {
+            "43-32/KB101/PK101/Motoreffekt":             { "name": "Cooling_Pump_Power" },
+            "KTH_A0043032_KB101_120_GP101_MV":           { "name": "Cooling_Differential_Pressure" },
+            "KTH_A0043032_KB101_120_GT101_MV":           { "name": "Cooling_Supply_Temperature" },
+            "KTH_A0043032_KB101_120_SV401_SS":           { "name": "Cooling_Valve_Command" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "KTH_A0043032_RU350_350_GT101_MV",
+    "Description": "TEMPERATURGIVARE",
+    "Unit": "°C",
+    "DateValues": [],
+    "Type": 2
+  },
+  {
+    "Name": "KTH_A0043032_RU350_350_GQ101_MV",
+    "Description": "MÄTVÄRDE CO2",
+    "Unit": "ppm",
+    "DateValues": [],
+    "Type": 2
+  }
+]

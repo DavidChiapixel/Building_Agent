@@ -1,0 +1,12 @@
+credentials:
+  email: fanglai@kth.se
+  password: 5AaK!GRSZw2Va6b
+  url: https://styrportalen.se/login
+  apiclientid: 13cba0e2-538d-4bd8-9fda-41f7c60ffc90
+  apiusername: kth0_nmapi
+  apipass: zvs0o8J76bCdqBqEqCw2
+  apiloginurl: https://super8.styrportalen.se/nordomaticapi/Core/api/Login
+  apiregisterurl: https://super8.styrportalen.se/nordomaticapi/Core/api/RegisterSignalsByToken
+  apireadurl: https://super8.styrportalen.se/nordomaticapi/Core/api/ReadSignalsByToken
+  apitrendurl: https://super8.styrportalen.se//NordomaticApi/Trend/api/LogValues
+  apiisloginurl: https://super8.styrportalen.se/nordomaticapi/Core/api/IsUserLoggedIn

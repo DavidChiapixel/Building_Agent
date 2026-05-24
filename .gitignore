@@ -1,0 +1,43 @@
+# Python virtual environments
+.venv/
+win.venv/
+venv/
+env/
+*/venv/
+*/env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# LLM Models and large data files
+models/
+*.bin
+*.gguf
+*.pt
+*.pth
+*.onnx
+
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.tempneo4j/
